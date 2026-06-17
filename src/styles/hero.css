@@ -1,0 +1,92 @@
+#hero {
+    min-height: 90vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    background-image:
+        linear-gradient(
+            rgba(255, 255, 255, 0.78),
+            rgba(255, 255, 255, 0.78)
+        ),
+        url("../assets/hero-piso-madeira.png");
+
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+}
+
+#hero p {
+    color: #6b4b2a;
+}
+
+#hero .content {
+    text-align: center;
+    display: flex;
+    flex-direction: column;
+    gap: 1.75rem;
+    z-index: 1;
+}
+
+#hero h1 {
+    max-width: 900px;
+    margin-inline: auto;
+    color: #2d1e12;
+    font-weight: 800;
+}
+
+#hero .content > p:last-of-type {
+    max-width: 700px;
+    margin-inline: auto;
+    font-size: 1.1rem;
+}
+
+#hero .content > div {
+    display: flex;
+    justify-content: center;
+    gap: 1rem;
+    margin-top: 1rem;
+}
+
+@media (width >= 1280px) {
+    #hero {
+        min-height: 100vh;
+    }
+
+    #hero h1 {
+        font-size: 4.5rem;
+        line-height: 1.1;
+    }
+
+    #hero .content {
+        gap: 2rem;
+    }
+
+    .content p:first-of-type {
+        color: #8b5a2b;
+        font-weight: 700;
+    }
+}
+.hero-benefits {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 1rem;
+
+    margin-top: 1rem;
+}
+
+.hero-benefits span {
+    background: rgba(255,255,255,0.85);
+
+    padding: .7rem 1rem;
+
+    border-radius: 999px;
+
+    font-size: .9rem;
+    font-weight: 600;
+
+    color: #5c3d21;
+
+    box-shadow: 0 2px 10px rgba(0,0,0,.08);
+}

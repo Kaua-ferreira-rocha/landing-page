@@ -78,14 +78,17 @@ const handler: Handler = async (event: HandlerEvent) => {
             from: `<${process.env.SMTP_USER}>`,
             replyTo: email,
             to: process.env.CONTACT_EMAIL,
-            subject: "[KETSUI] Nova mensagem Landing Page",
+            subject: "Novo orçamento - Adriano Pisos de Madeira",
             text: message,
             html: `
-        <h2>Nova mensagem de contato</h2>
-        <p><strong>E-mail:</strong> ${email}</p>
-        <p><strong>Mensagem:</strong></p>
-        <p>${message.replace(/\n/g, "<br>")}</p>
-      `,
+<h2>Novo contato pelo site</h2>
+
+<p><strong>E-mail do cliente:</strong> ${email}</p>
+
+<p><strong>Descrição do serviço:</strong></p>
+
+<p>${message.replace(/\n/g, "<br>")}</p>
+`,
         });
 
         return {

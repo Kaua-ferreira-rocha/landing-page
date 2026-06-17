@@ -30,18 +30,37 @@ export default function Home() {
     }, [showMobileMenu]);
 
     const [email, setEmail] = useState("");
-    const [message, setMessage] = useState("");
+const [message, setMessage] = useState("");
 
-    async function sendContactEmail(e: React.FormEvent) {
-        e.preventDefault();
+async function sendContactEmail(e: React.FormEvent) {
+    e.preventDefault();
+    try {
+        const response = await fetch("/api/send-email", {
+            method: "POST",
+            headers: {
+                "Content-Type": "application/json",
+            },
+            body: JSON.stringify({
+                email,
+                message,
+            }),
+        });
 
-        alert(
-            "Obrigado pelo contato! Em produção, esta mensagem será enviada para a empresa."
-        );
+        const data = await response.json();
+
+        if (!response.ok) {
+            throw new Error(data.error || "Erro ao enviar e-mail");
+        }
+
+        alert("Mensagem enviada com sucesso!");
 
         setEmail("");
         setMessage("");
+    } catch (error) {
+        console.error(error);
+        alert("Erro ao enviar mensagem. Tente novamente.");
     }
+}
 
     return (
         <>
